@@ -872,3 +872,10 @@ dialog:has(#noteForm) #modal>.bar {
 @media print { .theme-toggle { display: none; } }
 @media screen { html[data-theme="dark"] dialog { filter: invert(.9) hue-rotate(180deg); } }
 @media screen { html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #555; opacity: 1; } }
+.theme-toggle, .theme-toggle:hover { position:relative; width:72px; height:38px; flex:none; padding:0; border:1px solid var(--line); border-radius:999px; background:radial-gradient(circle, #fff 0 13px, transparent 14px) 3px center / 28px 28px no-repeat, #e6e8ee; color:#394052; font-size:0; cursor:pointer; transition:background-position 300ms cubic-bezier(.2,.8,.2,1); }
+html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .theme-toggle:hover { background-position:calc(100% - 3px) center; }
+.theme-toggle::before, .theme-toggle::after { position:absolute; top:0; bottom:0; width:34px; display:grid; place-items:center; font:18px/1 system-ui, sans-serif; }
+.theme-toggle::before { content:"\2600\FE0E"; left:0; }
+.theme-toggle::after { content:"\263E"; right:0; }
+.theme-toggle:focus-visible { outline:2px solid var(--purple); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .theme-toggle { transition:none; } }
