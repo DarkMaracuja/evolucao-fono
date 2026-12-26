@@ -200,7 +200,7 @@ function render(){
      ${window.fonoConfig ? `<p>Entre para acessar os pacientes e a agenda da sua conta de demonstração.</p>
        <form id="loginForm"><label>E-mail de teste<input type="email" required name="email" autocomplete="username"></label>
        <label>Senha de teste<input type="password" required name="password" autocomplete="current-password"></label>
-       <p class="err" role="alert"></p><button class="btn primary" type="submit">Entrar</button></form>`
+       <p class="err" role="alert"></p><button class="btn primary" type="submit" value="login">Entrar</button><button class="btn" type="submit" value="signup">Criar conta de teste</button><p class="auth-message" role="status"></p></form>`
      : `<p>Esta prévia funciona com dados fictícios na memória da aba. O acesso por conta depende da configuração do Supabase.</p>
        ${button("Explorar demonstração","explore","btn primary")}`}</article>`;
    $(".identity strong").textContent = "";
@@ -269,7 +269,7 @@ document.addEventListener("submit", async e => {
  const preventClose = e => e.preventDefault();
  dialog.addEventListener("cancel", preventClose);
  try {
-  if (f.id === "loginForm") { await connect(values); return; }
+  if (f.id === "loginForm") { errorBox.textContent = ""; f.querySelector(".auth-message").textContent = ""; if (e.submitter?.value === "signup") { if (values.password.length < 8) throw new Error("Use pelo menos 8 caracteres na senha."); try { await new DemoWorkspace(window.fonoConfig).request("/auth/v1/signup", "POST", { email: values.email.trim(), password: values.password }); } catch (_) { throw new Error("Não foi possível solicitar o cadastro. Tente novamente mais tarde."); } f.querySelector(".auth-message").textContent = "Se o cadastro foi aceito, confirme o e-mail e entre."; return; } await connect(values); return; }
   const next = structuredClone({ patients, visits, notes });
   let message;
   if (["patientForm","birthForm"].includes(f.id) && !validBirthDate(values.birthDate)) {
@@ -347,3 +347,4 @@ watchDay();
   button.addEventListener("click", e => { if (e.detail === 0) { theme = theme === "dark" ? "light" : "dark"; } else { const rect = button.getBoundingClientRect(); theme = e.clientX < rect.left + rect.width / 2 ? "light" : "dark"; } update(); try { localStorage.setItem(key, theme); } catch (_) {} });
   update(); document.querySelector("header").append(button);
 })();
+;(() => { const p = new URLSearchParams(location.hash.slice(1)); if (!p.has("access_token") && !p.has("refresh_token") && !p.has("error_code")) return; history.replaceState(null, "", location.pathname + location.search); const message = document.querySelector("#loginForm .auth-message"); if (message) message.textContent = p.has("error_code") ? "Não foi possível confirmar o e-mail. Solicite o cadastro novamente." : p.get("type") === "signup" ? "E-mail confirmado. Entre para continuar." : ""; })();
