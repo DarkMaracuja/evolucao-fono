@@ -11,7 +11,7 @@ if ((url || key) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) ||
   throw new Error("Informe SUPABASE_URL (origem HTTPS do projeto) e SUPABASE_PUBLISHABLE_KEY (sb_publishable_…).");
 }
 await mkdir(out, { recursive: true });
-for (const name of ["app.js", "note-editor.js", "cloud.js", "style.css", "retrato.svg"]) {
+for (const name of ["theme-init.js", "app.js", "note-editor.js", "cloud.js", "style.css", "retrato.svg"]) {
   await copyFile(path.join(root, name), path.join(out, name));
 }
 const html = await readFile(path.join(root, "index.html"), "utf8");
