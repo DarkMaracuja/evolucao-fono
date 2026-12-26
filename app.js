@@ -334,5 +334,16 @@ document.addEventListener("input", e => {
 window.addEventListener("focus", updateDay);
 document.addEventListener("visibilitychange", updateDay);
 watchDay();
-
-;(() => { const key = "evolucao-fono-theme"; const root = document.documentElement; let theme = "light"; try { if (localStorage.getItem(key) === "dark") theme = "dark"; } catch (_) {} const button = document.createElement("button"); button.type = "button"; button.className = "theme-toggle"; const update = () => { root.dataset.theme = theme; button.textContent = theme === "dark" ? "Tema claro" : "Tema escuro"; button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"); }; button.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; update(); try { localStorage.setItem(key, theme); } catch (_) {} }); update(); document.querySelector("header").append(button); })();
+;(() => {
+  const key = "evolucao-fono-theme";
+  const root = document.documentElement;
+  let theme = "light";
+  try { if (localStorage.getItem(key) === "dark") theme = "dark"; } catch (_) {}
+  const button = document.createElement("button");
+  button.type = "button"; button.className = "theme-toggle";
+  button.setAttribute("role", "switch"); button.setAttribute("aria-label", "Tema escuro");
+  const update = () => { root.dataset.theme = theme; button.textContent = theme === "dark" ? "Tema claro" : "Tema escuro"; button.setAttribute("aria-checked", String(theme === "dark")); };
+  button.addEventListener("pointerdown", e => { if (e.isPrimary && e.button === 0 && button.setPointerCapture) button.setPointerCapture(e.pointerId); });
+  button.addEventListener("click", e => { if (e.detail === 0) { theme = theme === "dark" ? "light" : "dark"; } else { const rect = button.getBoundingClientRect(); theme = e.clientX < rect.left + rect.width / 2 ? "light" : "dark"; } update(); try { localStorage.setItem(key, theme); } catch (_) {} });
+  update(); document.querySelector("header").append(button);
+})();
