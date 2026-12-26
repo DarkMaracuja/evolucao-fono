@@ -871,3 +871,4 @@ dialog:has(#noteForm) #modal>.bar {
 .theme-toggle { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 7px 10px; font-size: 13px; white-space: nowrap; }
 @media print { .theme-toggle { display: none; } }
 @media screen { html[data-theme="dark"] dialog { filter: invert(.9) hue-rotate(180deg); } }
+@media screen { html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #555; opacity: 1; } }
